@@ -1,0 +1,8 @@
+<div class="page-wrap" style="max-width:480px;">
+  <h1 class="page-title">Activate Account</h1>
+  {%- form 'activate_customer_password' -%}
+    <div class="form-field"><label>Password</label><input type="password" name="customer[password]" required style="max-width:none;width:100%;"></div>
+    <div class="form-field"><label>Confirm Password</label><input type="password" name="customer[password_confirmation]" required style="max-width:none;width:100%;"></div>
+    <button type="submit" class="btn-primary">Activate</button>
+  {%- endform -%}
+</div>

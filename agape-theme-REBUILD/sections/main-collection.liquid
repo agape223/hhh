@@ -1,0 +1,34 @@
+<div class="page-wrap">
+  <p class="breadcrumb"><a href="{{ routes.root_url }}">Home</a> / {{ collection.title }}</p>
+  <h1 class="page-title">{{ collection.title }}</h1>
+  {%- if collection.description != blank -%}
+    <div class="page-prose" style="margin-bottom:40px;">{{ collection.description }}</div>
+  {%- endif -%}
+  {%- paginate collection.products by 12 -%}
+    <div class="product-grid">
+      {%- for product in collection.products -%}
+        {%- render 'product-card', product: product -%}
+      {%- endfor -%}
+      {%- if collection.products.size == 0 -%}
+        <p class="page-prose">No icons in this collection yet.</p>
+      {%- endif -%}
+    </div>
+    {%- if paginate.pages > 1 -%}
+      <div class="pagination">
+        {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">&larr; Prev</a>{%- endif -%}
+        {%- for part in paginate.parts -%}
+          {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>
+          {%- else -%}<span>{{ part.title }}</span>{%- endif -%}
+        {%- endfor -%}
+        {%- if paginate.next -%}<a href="{{ paginate.next.url }}">Next &rarr;</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": []
+}
+{% endschema %}

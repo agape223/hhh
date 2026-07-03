@@ -1,0 +1,1 @@
+{ "layout": "theme", "sections": { "main": { "type": "main-search" } }, "order": ["main"] }

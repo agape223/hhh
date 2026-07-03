@@ -1,0 +1,29 @@
+<div class="page-wrap">
+  <h1 class="page-title">Search</h1>
+  <form action="{{ routes.search_url }}" method="get" class="search-form">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search icons...">
+    <button type="submit">Go</button>
+  </form>
+  {%- if search.performed -%}
+    <p class="page-prose" style="margin-bottom:32px;">{{ search.results_count }} result{% unless search.results_count == 1 %}s{% endunless %} for &ldquo;{{ search.terms }}&rdquo;</p>
+    {%- if search.results_count > 0 -%}
+      <div class="product-grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {%- render 'product-card', product: item -%}
+          {%- else -%}
+            <a href="{{ item.url }}" class="product-card reveal" style="padding:24px;">
+              <h3>{{ item.title }}</h3>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="page-prose">No results found. Try a different search term.</p>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Main search", "settings": [] }
+{% endschema %}

@@ -1,0 +1,66 @@
+<div class="page-wrap">
+  <p class="breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a> /
+    <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a> /
+    {{ product.title }}
+  </p>
+  <div class="product-layout">
+    <div>
+      <img class="product-img-main" id="product-main-img"
+        src="{{ product.featured_image | image_url: width: 900 }}"
+        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+        loading="eager">
+      {%- if product.images.size > 1 -%}
+        <div class="product-thumbs">
+          {%- for image in product.images -%}
+            <img src="{{ image | image_url: width: 160 }}"
+              alt="{{ image.alt | escape }}"
+              loading="lazy"
+              onclick="document.getElementById('product-main-img').src='{{ image | image_url: width: 900 }}'">
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div>
+      <h1 class="product-info">{{ product.title }}</h1>
+      <div class="product-price-display">
+        {%- if product.compare_at_price > product.price -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+        {{ product.price | money }}
+      </div>
+      {%- form 'product', product -%}
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <div class="form-field">
+              <label for="opt-{{ forloop.index }}">{{ option.name }}</label>
+              <select id="opt-{{ forloop.index }}" name="options[{{ option.name | escape }}]">
+                {%- for value in option.values -%}
+                  <option value="{{ value | escape }}">{{ value }}</option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endfor -%}
+        {%- endunless -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <div class="form-field">
+          <label for="qty">Quantity</label>
+          <input type="number" id="qty" name="quantity" value="1" min="1" style="max-width:100px;">
+        </div>
+        <button type="submit" class="btn-primary" {% unless product.available %}disabled{% endunless %}>
+          {{ product.available | iif: 'Add to Cart', 'Sold Out' }}
+        </button>
+      {%- endform -%}
+      {%- if product.description != blank -%}
+        <div class="product-desc">{{ product.description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": []
+}
+{% endschema %}

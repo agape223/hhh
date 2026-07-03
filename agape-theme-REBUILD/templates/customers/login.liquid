@@ -1,0 +1,10 @@
+<div class="page-wrap" style="max-width:480px;">
+  <h1 class="page-title">Sign In</h1>
+  {%- form 'customer_login' -%}
+    {%- if form.errors -%}<p style="color:#b35f3f;margin-bottom:16px;">{{ form.errors | default_errors }}</p>{%- endif -%}
+    <div class="form-field"><label>Email</label><input type="email" name="customer[email]" required style="max-width:none;width:100%;"></div>
+    <div class="form-field"><label>Password</label><input type="password" name="customer[password]" required style="max-width:none;width:100%;"></div>
+    <button type="submit" class="btn-primary">Sign In</button>
+  {%- endform -%}
+  <p style="margin-top:20px;"><a href="{{ routes.account_recover_url }}" class="btn-ghost">Forgot password?</a></p>
+</div>

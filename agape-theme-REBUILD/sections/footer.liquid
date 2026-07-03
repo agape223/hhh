@@ -1,0 +1,63 @@
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      {%- if settings.logo != blank -%}
+        <img src="{{ settings.logo | image_url: width: 300 }}" alt="{{ shop.name }}">
+      {%- else -%}
+        <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}">
+      {%- endif -%}
+      <p class="footer-tagline">{{ section.settings.tagline }}</p>
+    </div>
+    <div class="footer-col">
+      <h5>{{ section.settings.col1_heading }}</h5>
+      <ul>
+        {%- for link in linklists[section.settings.col1_menu].links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- else -%}
+          <li><a href="{{ routes.all_products_collection_url }}">All Icons</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>{{ section.settings.col2_heading }}</h5>
+      <ul>
+        {%- for link in linklists[section.settings.col2_menu].links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- else -%}
+          <li><a href="{{ routes.root_url }}">Our Story</a></li>
+          <li><a href="{{ routes.root_url }}">Care Guide</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>{{ section.settings.col3_heading }}</h5>
+      <ul>
+        {%- for link in linklists[section.settings.col3_menu].links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- else -%}
+          <li><a href="{{ routes.search_url }}">Shipping</a></li>
+          <li><a href="{{ routes.root_url }}">Contact</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</span>
+    <span>&#7936;&#947;&#940;&#960;&#951; &mdash; chosen with love.</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Curated Orthodox icons for the modern home." },
+    { "type": "text", "id": "col1_heading", "label": "Column 1 heading", "default": "Shop" },
+    { "type": "link_list", "id": "col1_menu", "label": "Column 1 menu" },
+    { "type": "text", "id": "col2_heading", "label": "Column 2 heading", "default": "About" },
+    { "type": "link_list", "id": "col2_menu", "label": "Column 2 menu" },
+    { "type": "text", "id": "col3_heading", "label": "Column 3 heading", "default": "Support" },
+    { "type": "link_list", "id": "col3_menu", "label": "Column 3 menu" }
+  ]
+}
+{% endschema %}

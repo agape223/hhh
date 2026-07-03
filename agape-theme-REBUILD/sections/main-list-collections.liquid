@@ -1,0 +1,20 @@
+<div class="page-wrap">
+  <h1 class="page-title">Collections</h1>
+  <div class="product-grid" style="margin-top:40px;">
+    {%- for collection in collections -%}
+      <a href="{{ collection.url }}" class="product-card reveal">
+        <div class="product-card-media">
+          {%- if collection.image -%}
+            <img src="{{ collection.image | image_url: width: 600 }}" alt="{{ collection.title | escape }}" loading="lazy">
+          {%- else -%}
+            <img src="{{ 'logo.png' | asset_url }}" alt="{{ collection.title | escape }}" loading="lazy" style="object-fit:contain;padding:30px;">
+          {%- endif -%}
+        </div>
+        <div class="product-card-body"><h3>{{ collection.title }}</h3></div>
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Main list collections", "settings": [] }
+{% endschema %}

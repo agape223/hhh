@@ -1,0 +1,23 @@
+<a href="{{ product.url }}" class="product-card reveal">
+  <div class="product-card-media">
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 600 }}"
+        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+        loading="lazy">
+    {%- else -%}
+      <img src="{{ 'logo.png' | asset_url }}" alt="{{ product.title | escape }}" loading="lazy" style="object-fit:contain;padding:30px;">
+    {%- endif -%}
+  </div>
+  <div class="product-card-body">
+    <h3>{{ product.title }}</h3>
+    <div class="product-card-meta">
+      <span>{{ product.type }}</span>
+      <span class="product-price">
+        {%- if product.compare_at_price > product.price -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+        {{ product.price | money }}
+      </span>
+    </div>
+  </div>
+</a>

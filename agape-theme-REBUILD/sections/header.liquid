@@ -1,0 +1,46 @@
+<header class="site-header">
+  <a href="{{ routes.root_url }}" class="header-logo">
+    {%- if settings.logo != blank -%}
+      <img src="{{ settings.logo | image_url: width: 300 }}" alt="{{ shop.name }}" height="48" width="auto">
+    {%- else -%}
+      <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" height="48" width="auto">
+    {%- endif -%}
+  </a>
+
+  <nav class="site-nav">
+    <ul>
+      {%- for link in linklists[section.settings.menu].links -%}
+        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+
+  <div class="header-actions">
+    <a href="{{ routes.search_url }}" class="header-icon" aria-label="Search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </a>
+    <a href="{{ routes.cart_url }}" class="header-icon" aria-label="Cart ({{ cart.item_count }})">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18l-1.5 12h-15z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
+      {%- if cart.item_count > 0 -%}
+        <span class="cart-count">{{ cart.item_count }}</span>
+      {%- endif -%}
+    </a>
+    <a href="{{ routes.all_products_collection_url }}" class="header-cta">Shop Icons</a>
+  </div>
+
+  <button class="menu-btn" aria-label="Menu">&#9776;</button>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

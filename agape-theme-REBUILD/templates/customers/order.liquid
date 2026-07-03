@@ -1,0 +1,13 @@
+<div class="page-wrap">
+  <p class="breadcrumb"><a href="{{ routes.account_url }}">My Account</a> / {{ order.name }}</p>
+  <h1 class="page-title">{{ order.name }}</h1>
+  <table class="cart-table">
+    <thead><tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead>
+    <tbody>
+      {%- for item in order.line_items -%}
+        <tr><td>{{ item.title }}</td><td>{{ item.price | money }}</td><td>{{ item.quantity }}</td><td>{{ item.final_line_price | money }}</td></tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+  <div class="cart-summary-box"><div class="cart-total-row"><span>Total</span><span>{{ order.total_price | money }}</span></div></div>
+</div>

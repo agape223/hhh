@@ -1,0 +1,12 @@
+<div class="page-wrap">
+  <p class="breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <a href="{{ blog.url }}">{{ blog.title }}</a> / {{ article.title }}</p>
+  <h1 class="page-title">{{ article.title }}</h1>
+  <p style="font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;color:#4a4133;margin-bottom:36px;">{{ article.published_at | date: '%B %d, %Y' }}</p>
+  {%- if article.image -%}
+    <img src="{{ article.image | image_url: width: 1200 }}" alt="{{ article.image.alt | escape }}" style="border-radius:3px;margin-bottom:40px;width:100%;">
+  {%- endif -%}
+  <div class="article-body">{{ article.content }}</div>
+</div>
+{% schema %}
+{ "name": "Main article", "settings": [] }
+{% endschema %}

@@ -1,0 +1,25 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Agape",
+    "theme_version": "2.0.0",
+    "theme_author": "Agape Icons"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_bone", "label": "Background", "default": "#f3efe4" },
+      { "type": "color", "id": "color_ink", "label": "Text", "default": "#221d15" },
+      { "type": "color", "id": "color_indigo", "label": "Primary", "default": "#26406e" },
+      { "type": "color", "id": "color_copper", "label": "Accent", "default": "#b35f3f" },
+      { "type": "color", "id": "color_gold", "label": "Gold", "default": "#b6904f" }
+    ]
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "range", "id": "logo_height", "min": 30, "max": 80, "step": 2, "unit": "px", "label": "Logo height", "default": 48 }
+    ]
+  }
+]
